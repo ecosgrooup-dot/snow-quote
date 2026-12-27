@@ -150,11 +150,39 @@ tbody tr+tr th,tbody tr+tr td{border-top:1px solid var(--line)}
 .steps li::before{content:"0" counter(step);font:500 .8rem var(--mono);color:var(--tape);letter-spacing:.08em}
 .steps p{color:var(--muted);font-size:.95rem}
 
-/* work photos and reviews: filled only with real ones */
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;width:100%}
-.photos figure{margin:0}
-.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
-.photos figcaption{font-size:.85rem;color:var(--muted);padding-top:6px}
+/* work photos: the owner's own job photos, four to a row like the columns of a turn board */
+.work{background:var(--brand);color:var(--brand-ink)}
+.work .tape{background:var(--brand-ink);color:var(--brand)}
+.work .sub{color:inherit;opacity:.9}
+.work :focus-visible{outline-color:var(--brand-ink)}
+.photos{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;width:100%}
+.photos a{display:block;text-decoration:none;border-radius:4px}
+.photos .shot{display:block;overflow:hidden;border-radius:4px;background:rgba(255,255,255,.1)}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.photos .cap{display:flex;gap:.9em;padding-top:10px;font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.photos .cap b{font-weight:500;opacity:.6}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:var(--brand-ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);filter:none}
+
+/* photo viewer */
+html.noscroll{overflow:hidden}
+.viewer{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(4,12,24,.94);color:#fff}
+.viewer[open]{display:grid;place-items:center}
+.viewer::backdrop{background:rgba(4,12,24,.6)}
+.viewer figure{margin:0;display:flex;flex-direction:column;gap:12px;max-width:min(92vw,600px)}
+.viewer img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 132px);max-height:calc(100dvh - 132px);margin:0 auto;border-radius:4px}
+.viewer figcaption{display:flex;justify-content:space-between;gap:16px;font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.viewer figcaption span+span{opacity:.7}
+.vbtn{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(4,12,24,.6);color:#fff;cursor:pointer}
+.vbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vbtn:hover{background:rgba(255,255,255,.16)}
+.viewer :focus-visible{outline-color:#fff}
+.vclose{top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px))}
+.vprev,.vnext{top:50%;transform:translateY(-50%)}
+.vprev{left:max(14px,env(safe-area-inset-left,0px))}
+.vnext{right:max(14px,env(safe-area-inset-right,0px))}
+
+/* reviews: filled only with real ones */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;width:100%}
 .quotes blockquote{margin:0;padding-top:18px;border-top:2px solid var(--ink);display:flex;flex-direction:column;gap:10px}
 .quotes cite{font-style:normal;font-size:.9rem;color:var(--muted)}
@@ -193,6 +221,10 @@ textarea{resize:vertical}
   .status li:nth-child(4){animation-delay:1.7s}
   @keyframes stamp{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .photos img{transition:transform .35s ease}
+  .photos a:hover img{transform:scale(1.04)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media (max-width:900px){
@@ -206,6 +238,13 @@ textarea{resize:vertical}
   .facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts-grid div:nth-child(3){border-left:0;padding-left:0}
   .facts-grid div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:759px){
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .viewer img{max-height:calc(100vh - 206px);max-height:calc(100dvh - 206px)}
+  .vprev,.vnext{top:auto;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:none}
+  .vprev{left:calc(50% - 62px)}
+  .vnext{right:calc(50% - 62px)}
 }
 @media (max-width:700px){
   .two{grid-template-columns:minmax(0,1fr)}
@@ -227,7 +266,7 @@ textarea{resize:vertical}
   .bar .btn{padding:.55em .7em;font-size:.84rem}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Ecos Group LLC", "description": "Painting and move-out cleaning for vacant rental units in the Minneapolis-St. Paul metro.", "telephone": "+1-612-564-5857", "email": "ecosgrooup@gmail.com", "url": "https://ecosgrooup-dot.github.io/snow-quote/", "address": {"@type": "PostalAddress", "addressLocality": "Minneapolis", "addressRegion": "MN", "addressCountry": "US"}, "areaServed": ["Minneapolis", "St. Paul", "Fridley", "Columbia Heights", "New Brighton", "Roseville", "Brooklyn Park", "Brooklyn Center", "Bloomington", "Burnsville"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Ecos Group LLC", "description": "Painting and move-out cleaning for vacant rental units in the Minneapolis-St. Paul metro.", "telephone": "+1-612-564-5857", "email": "ecosgrooup@gmail.com", "url": "https://ecosgrooup-dot.github.io/snow-quote/", "image": ["https://ecosgrooup-dot.github.io/snow-quote/photos/kitchen-1.jpg", "https://ecosgrooup-dot.github.io/snow-quote/photos/living-room-1.jpg", "https://ecosgrooup-dot.github.io/snow-quote/photos/bathroom-1.jpg"], "address": {"@type": "PostalAddress", "addressLocality": "Minneapolis", "addressRegion": "MN", "addressCountry": "US"}, "areaServed": ["Minneapolis", "St. Paul", "Fridley", "Columbia Heights", "New Brighton", "Roseville", "Brooklyn Park", "Brooklyn Center", "Bloomington", "Burnsville"]}</script>
 </head>
 <body>
 <header class="site">
@@ -238,6 +277,7 @@ textarea{resize:vertical}
     </a>
     <nav aria-label="Sections">
       <a href="#services">Services</a>
+      <a href="#work">Work</a>
       <a href="#turnaround">Turnaround</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -314,6 +354,33 @@ textarea{resize:vertical}
   </div>
 </section>
 
+<section class="band work" id="work">
+  <div class="wrap stack">
+    <span class="tape">Our work</span>
+    <h2>Handed back ready to show</h2>
+    <p class="sub">Kitchens, bathrooms, living rooms and bedrooms from units we have finished.</p>
+    <ul class="photos" id="photoGrid" role="list">
+      <li><a href="photos/kitchen-1.jpg" data-room="Kitchen"><span class="shot"><img src="photos/kitchen-1-s.jpg" srcset="photos/kitchen-1-s.jpg 300w, photos/kitchen-1.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Clean kitchen with white upper cabinets, gray lower cabinets, stainless steel appliances and a wood-look floor" loading="lazy" decoding="async"></span><span class="cap"><b>01</b>Kitchen</span></a></li>
+      <li><a href="photos/bathroom-1.jpg" data-room="Bathroom"><span class="shot"><img src="photos/bathroom-1-s.jpg" srcset="photos/bathroom-1-s.jpg 300w, photos/bathroom-1.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Clean bathroom with a white countertop, dark vanity, toilet and bathtub" loading="lazy" decoding="async"></span><span class="cap"><b>02</b>Bathroom</span></a></li>
+      <li><a href="photos/living-room-1.jpg" data-room="Living room"><span class="shot"><img src="photos/living-room-1-s.jpg" srcset="photos/living-room-1-s.jpg 300w, photos/living-room-1.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Empty living room with a wood-look floor and sun coming in through the sliding balcony door" loading="lazy" decoding="async"></span><span class="cap"><b>03</b>Living room</span></a></li>
+      <li><a href="photos/bedroom-1.jpg" data-room="Bedroom"><span class="shot"><img src="photos/bedroom-1-s.jpg" srcset="photos/bedroom-1-s.jpg 300w, photos/bedroom-1.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Empty bedroom with gray walls, vacuumed gray carpet and a large window" loading="lazy" decoding="async"></span><span class="cap"><b>04</b>Bedroom</span></a></li>
+      <li><a href="photos/kitchen-2.jpg" data-room="Kitchen"><span class="shot"><img src="photos/kitchen-2-s.jpg" srcset="photos/kitchen-2-s.jpg 300w, photos/kitchen-2.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Clean kitchen with dark cabinets, stone-look countertops, a stainless steel refrigerator and a pantry door" loading="lazy" decoding="async"></span><span class="cap"><b>05</b>Kitchen</span></a></li>
+      <li><a href="photos/bathroom-2.jpg" data-room="Bathroom"><span class="shot"><img src="photos/bathroom-2-s.jpg" srcset="photos/bathroom-2-s.jpg 300w, photos/bathroom-2.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Clean bathroom with a white sink, dark vanity, toilet and white tub surround" loading="lazy" decoding="async"></span><span class="cap"><b>06</b>Bathroom</span></a></li>
+      <li><a href="photos/living-room-2.jpg" data-room="Living room"><span class="shot"><img src="photos/living-room-2-s.jpg" srcset="photos/living-room-2-s.jpg 300w, photos/living-room-2.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Empty living room with taupe walls, a gray plank floor, a large window and a balcony door" loading="lazy" decoding="async"></span><span class="cap"><b>07</b>Living room</span></a></li>
+      <li><a href="photos/bedroom-2.jpg" data-room="Bedroom"><span class="shot"><img src="photos/bedroom-2-s.jpg" srcset="photos/bedroom-2-s.jpg 300w, photos/bedroom-2.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Empty bedroom with white walls, a gray plank floor and a wide window" loading="lazy" decoding="async"></span><span class="cap"><b>08</b>Bedroom</span></a></li>
+      <li><a href="photos/kitchen-3.jpg" data-room="Kitchen"><span class="shot"><img src="photos/kitchen-3-s.jpg" srcset="photos/kitchen-3-s.jpg 300w, photos/kitchen-3.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Clean kitchen with oak cabinets, a white range, a stacked washer and dryer and a tile floor" loading="lazy" decoding="async"></span><span class="cap"><b>09</b>Kitchen</span></a></li>
+      <li><a href="photos/bathroom-3.jpg" data-room="Bathroom"><span class="shot"><img src="photos/bathroom-3-s.jpg" srcset="photos/bathroom-3-s.jpg 300w, photos/bathroom-3.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Bathroom vanity with a clean mirror, a lit light fixture and a white countertop" loading="lazy" decoding="async"></span><span class="cap"><b>10</b>Bathroom</span></a></li>
+      <li><a href="photos/living-room-3.jpg" data-room="Living room"><span class="shot"><img src="photos/living-room-3-s.jpg" srcset="photos/living-room-3-s.jpg 300w, photos/living-room-3.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Empty living room with white walls, a wood-look floor and vertical blinds over the patio door" loading="lazy" decoding="async"></span><span class="cap"><b>11</b>Living room</span></a></li>
+      <li><a href="photos/bedroom-3.jpg" data-room="Bedroom"><span class="shot"><img src="photos/bedroom-3-s.jpg" srcset="photos/bedroom-3-s.jpg 300w, photos/bedroom-3.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Empty bedroom with white walls, a gray plank floor and a window" loading="lazy" decoding="async"></span><span class="cap"><b>12</b>Bedroom</span></a></li>
+      <li><a href="photos/kitchen-4.jpg" data-room="Kitchen"><span class="shot"><img src="photos/kitchen-4-s.jpg" srcset="photos/kitchen-4-s.jpg 300w, photos/kitchen-4.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Clean stainless steel double sink and countertop in a kitchen with oak cabinets" loading="lazy" decoding="async"></span><span class="cap"><b>13</b>Kitchen</span></a></li>
+      <li><a href="photos/bathroom-4.jpg" data-room="Bathroom"><span class="shot"><img src="photos/bathroom-4-s.jpg" srcset="photos/bathroom-4-s.jpg 300w, photos/bathroom-4.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Clean bathroom with an oak vanity, white sink, toilet and bathtub" loading="lazy" decoding="async"></span><span class="cap"><b>14</b>Bathroom</span></a></li>
+      <li><a href="photos/den-1.jpg" data-room="Den"><span class="shot"><img src="photos/den-1-s.jpg" srcset="photos/den-1-s.jpg 300w, photos/den-1.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Small room with vacuumed carpet, a window and a French door" loading="lazy" decoding="async"></span><span class="cap"><b>15</b>Den</span></a></li>
+      <li><a href="photos/closet-1.jpg" data-room="Closet"><span class="shot"><img src="photos/closet-1-s.jpg" srcset="photos/closet-1-s.jpg 300w, photos/closet-1.jpg 600w" sizes="(max-width:759px) 46vw, (max-width:1120px) 23vw, 260px" width="300" height="400" alt="Walk-in closet with wire shelves and vacuumed carpet, with the bedroom seen through the door" loading="lazy" decoding="async"></span><span class="cap"><b>16</b>Closet</span></a></li>
+    </ul>
+    <button class="btn btn-ghost" type="button" id="photoMore" hidden>Show all photos</button>
+  </div>
+</section>
+
 <section class="band alt" id="turnaround">
   <div class="wrap split">
     <div class="stack">
@@ -377,14 +444,6 @@ textarea{resize:vertical}
   </div>
 </section>
 
-<section class="band" id="work" hidden>
-  <div class="wrap stack">
-    <span class="tape">Recent units</span>
-    <h2>Before and after</h2>
-    <div class="photos" id="photoGrid"></div>
-  </div>
-</section>
-
 <section class="band" id="reviews" hidden>
   <div class="wrap stack">
     <span class="tape">Reviews</span>
@@ -436,6 +495,16 @@ textarea{resize:vertical}
 </section>
 </main>
 
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <figure>
+    <img id="viewerImg" alt="" width="600" height="800" decoding="async">
+    <figcaption><span id="viewerCap"></span><span id="viewerCount"></span></figcaption>
+  </figure>
+  <button class="vbtn vprev" type="button" id="viewerPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="vbtn vnext" type="button" id="viewerNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="vbtn vclose" type="button" id="viewerClose" aria-label="Close photo viewer" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
 <footer class="foot">
   <div class="wrap foot-grid">
     <div><b>Ecos Group LLC</b><span>Painting and move-out cleaning for vacant rental units.</span></div>
@@ -445,13 +514,13 @@ textarea{resize:vertical}
 
 <script>
 (function(){
-  // Site settings. The pay button, reviews and job photos appear only when real ones are filled in here.
+  // Site settings. The pay button and the reviews appear only when real ones are filled in here.
+  // The job photos are listed in build.py.
   var SITE={
     phone:"(612) 564-5857",
     email:"ecosgrooup@gmail.com",
     payUrl:"",
-    reviews:[],
-    photos:[]
+    reviews:[]
   };
   function $(id){return document.getElementById(id);}
   function el(tag,text){var n=document.createElement(tag);if(text)n.textContent=text;return n;}
@@ -465,13 +534,57 @@ textarea{resize:vertical}
     });
     $("reviews").hidden=false;
   }
-  if(SITE.photos.length){
-    SITE.photos.forEach(function(p){
-      var f=el("figure"),i=el("img");i.src=p.src;i.alt=p.caption||"Finished unit";i.loading="lazy";
-      f.appendChild(i);if(p.caption)f.appendChild(el("figcaption",p.caption));
-      $("photoGrid").appendChild(f);
+
+  // Work photos. Without this script every photo shows and each one links to its larger file.
+  // With it, the first two rows show, a button reveals the rest, and a photo opens in a viewer.
+  var shots=[].slice.call($("photoGrid").querySelectorAll("li")),more=$("photoMore"),FIRST=8;
+  if(shots.length>FIRST){
+    shots.slice(FIRST).forEach(function(li){li.hidden=true;});
+    more.textContent="Show all "+shots.length+" photos";
+    more.hidden=false;
+    more.addEventListener("click",function(){
+      shots.forEach(function(li){li.hidden=false;});
+      more.hidden=true;
+      shots[FIRST].querySelector("a").focus();
     });
-    $("work").hidden=false;
+  }
+  var viewer=$("viewer");
+  if(viewer&&typeof viewer.showModal==="function"){
+    var links=shots.map(function(li){return li.querySelector("a");}),at=0,opener=null,x0=null;
+    var show=function(i){
+      at=(i+links.length)%links.length;
+      var a=links[at],big=$("viewerImg");
+      big.src=a.getAttribute("href");
+      big.alt=a.querySelector("img").alt;
+      $("viewerCap").textContent=a.getAttribute("data-room");
+      $("viewerCount").textContent=(at+1)+" / "+links.length;
+    };
+    links.forEach(function(a,i){
+      a.addEventListener("click",function(e){
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+        e.preventDefault();opener=a;show(i);
+        document.documentElement.classList.add("noscroll");
+        viewer.showModal();
+      });
+    });
+    $("viewerPrev").addEventListener("click",function(){show(at-1);});
+    $("viewerNext").addEventListener("click",function(){show(at+1);});
+    $("viewerClose").addEventListener("click",function(){viewer.close();});
+    viewer.addEventListener("click",function(e){if(e.target===viewer)viewer.close();});
+    viewer.addEventListener("keydown",function(e){
+      if(e.key==="ArrowLeft"){e.preventDefault();show(at-1);}
+      else if(e.key==="ArrowRight"){e.preventDefault();show(at+1);}
+    });
+    viewer.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+    viewer.addEventListener("touchend",function(e){
+      if(x0===null)return;
+      var dx=e.changedTouches[0].clientX-x0;x0=null;
+      if(Math.abs(dx)>45)show(at+(dx<0?1:-1));
+    },{passive:true});
+    viewer.addEventListener("close",function(){
+      document.documentElement.classList.remove("noscroll");
+      if(opener)opener.focus();
+    });
   }
 
   var form=$("quoteForm"),msg=$("qMsg");
